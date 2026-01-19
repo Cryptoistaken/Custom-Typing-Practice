@@ -12,6 +12,14 @@ const SAMPLE_TEXTS = [
   "Technology is best when it brings people together. The advance of technology is based on making it fit in so that you don't really even notice it.",
 ];
 
+const normalizeText = (input: string): string => {
+  return input
+    .replace(/[\u2018\u2019]/g, "'") // Smart single quotes
+    .replace(/[\u201C\u201D]/g, '"') // Smart double quotes
+    .replace(/[\u2013\u2014]/g, '-') // En-dash and Em-dash
+    .replace(/\u2026/g, '...');      // Ellipsis
+};
+
 export function LandingScreen({ onStart }: LandingScreenProps) {
   const [text, setText] = useState('');
   const [isHovered, setIsHovered] = useState(false);
@@ -19,7 +27,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
   const handleStart = () => {
     const trimmedText = text.trim();
     if (trimmedText.length > 0) {
-      onStart(trimmedText);
+      onStart(normalizeText(trimmedText));
     }
   };
 
